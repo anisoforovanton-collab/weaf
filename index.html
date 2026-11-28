@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Антон — Инфографика</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #06141b;
+            --card: #11212d;
+            --border: #4a5c6a;
+            --text: #ccd0cf;
+            --text-dim: #9ba8ab;
+            --accent: #ccd0cf;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+        }
+        a { color: var(--accent); text-decoration: none; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
+
+        /* Hero */
+        .hero {
+            padding: 100px 0 60px;
+            text-align: center;
+            background: linear-gradient(135deg, #1a0d2a, #06141b);
+        }
+        .hero-decor {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(139,92,246,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero-decor.a { top: -50px; left: -50px; }
+        .hero-decor.b { bottom: -50px; right: -50px; }
+        h1 {
+            font-size: 3.5rem;
+            margin: 0 0 16px;
+            letter-spacing: -0.03em;
+        }
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-dim);
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+        .strengths {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 0 auto 40px;
+            max-width: 600px;
+        }
+        .strengths-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.05rem;
+            color: var(--text-dim);
+        }
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+            color: #fff;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: .3s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+        }
+
+        /* Кейсы */
+        section { padding: 60px 0; }
+        h2 { text-align: center; margin-bottom: 40px; font-size: 2.2rem; }
+
+        .case-row {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 45px;
+        }
+        .case-img {
+            flex: 1;
+            aspect-ratio: 3 / 4; /* вертикально */
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            font-size: 1.2rem;
+            transition: .3s;
+        }
+        /* Заменяй src на свои картинки. Для заглушки пока оставь текст или эмодзи */
+        .case-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .case-info {
+            flex: 1;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 32px;
+            transition: .3s;
+        }
+        .case-info h3 { margin-top: 0; font-size: 1.35rem; }
+        .case-info p { color: var(--text-dim); margin-top: 10px; font-size: 1.02rem; }
+
+        .case-row.odd .case-img { background: linear-gradient(45deg, #8b5cf6, #c084fc); }
+        .case-row.even .case-img { background: linear-gradient(45deg, #06b6d4, #6ee7b7); }
+        .case-row.special-1 .case-img { background: linear-gradient(45deg, #f97316, #f59e0b); }
+        .case-row.special-2 .case-img { background: linear-gradient(45deg, #10b981, #34d399); }
+        .case-row.special-3 .case-img { background: linear-gradient(45deg, #ec4899, #f8717d); }
+
+        .case-row:hover .case-info {
+            transform: translateX(8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Контакты */
+        section.contacts { padding: 80px 0; text-align: center; }
+        .contacts-list {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        .contact-item { display: flex; align-items: center; gap: 12px; font-size: 1.05rem; }
+        .contact-item a { font-weight: 600; }
+
+        footer {
+            padding: 24px 0;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+        }
+
+        @media (max-width: 768px) {
+            .case-row { flex-direction: column; gap: 30px; }
+            .case-img { aspect-ratio: none; height: 220px; font-size: 2rem; }
+            h1 { font-size: 2.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-decor a"></div>
+            <div class="hero-decor b"></div>
+            <h1>Создаю инфографику, которая продаёт</h1>
+            <p class="subtitle">Карточки для маркетплейсов. Клиент видит результат сразу — без лишней «воды». Делаю так, чтобы картинка работала на конверсию, а не просто была красивой.</p>
+            <div class="strengths">
+                <div class="strengths-item">📦 Карточки под требования Ozon / Wildberries</div>
+ 
+                <div class="strengths-item">🎨 Единый стиль для целого набора</div>
+                <div class="strengths-item">⏱ Быстро и с правками до результата</div>
+            </div>
+            <a href="#contacts" class="btn">Связаться →</a>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>Кейсы</h2>
+
+            <div class="case-row">
+                <!-- Замени src на путь к фото. Если картинки нет — оставь только эмодзи -->
+                <div class="case-img"><img src="Iz.jpeg" alt="Карточка «Изотоник»"></div>
+                <div class="case-info">
+                    <h3>Как оформить банку с изотоником, чтобы она выглядела свежо и круто, а не как очередная пластиковая бутылка с химией?</h3>
+                    <p>А ответ на вопрос простой: тёмный фон + яркий акцент + фото со льдом + крупные цифры. Без лишней «воды».<br><br>
+                        Делал карточку для изотоника PRIMEKRAFT, вкус «ананас». Банка 750 г — это 25 порций. Карточка для маркетплейса: чтобы человек за секунду понял, что это за товар, какой у него объём и зачем его брать.<br><br>
+
+Сначала сделал «супер-спортивный» вариант: кислотные цвета, куча надписей про формулы. В ленте это выглядело как дешёвый спортпит и отталкивало. Потом перегрузил карточку списками ингредиентов — читать стало невозможно. Главная сложность была в балансе: сохранить динамику, но убрать эффект «дешевизны» и «стену текста». В итоге взял тёмный фон с яркими оранжевыми акцентами, вынес крупные цифры («25 порций», «750 г») и короткий чёткий слоган про восстановление.
+
+Теперь всё считывается мгновенно: продукт, объём, вкус, задача.<br><br>
+
+Для продавца это работает так: больше кликов из выдачи, меньше возвратов («не тот объём / не тот вкус») и выше конверсия.</p>
+                </div>
+            </div>
+
+            <div class="case-row even">
+                <div class="case-info">
+                    <h3>Как подать обычный флакон с палочками в объект, который хочется поставить на полку, а не убрать в шкаф?</h3>
+                    <p>А ответ короткий: спокойный глубокий фон + атмосферное фото + минимум аккуратных выносок. Без ярких «продающих» кругов<br><br>
+                        
+Делал карточку для аромадиффузора ARAMAIK. Задача — для маркетплейса: чтобы человек за секунду почувствовал стиль и понял, что это готовый набор «для жизни», а не просто бутылка.<br><br>
+
+Сначала налепил ярких кругов и длинных списков про «натуральный аромат». Получилось как у массового товара: без характера, с эффектом «дешевизны». Потом убрал всё — и карточка стала пустой. Главная сложность была в том, чтобы сохранить спокойную, «лесную» эстетику, но при этом оставить ключевые детали. В итоге взял глубокий тёмный фон с мягкими зелёными акцентами, крупное аккуратное фото и три компактные выноски («готовый набор», «компактный флакон», «тёмное стекло скрывает уровень»). Без кричащих плашек.
+
+Теперь карточка работает как картинка для интерьера. Человек считывает стиль и формирует ожидание качества.<br><br>
+
+Для продавца это значит: больше кликов от тех, кто ищет атмосферный декор для дома, меньше возвратов («выглядело дёшево и кричаще») и более высокую конверсию</p>
+                </div>
+                <div class="case-img"><img src="Аромадиффузор с палочками — Фото 1.jpg" alt="Карточки для ароматодиффузора"></div>
+            </div>
+
+            <div class="case-row special-1">
+                <div class="case-img"><img src="Механическая клавиатура — Фото 2.jpg"alt="Карточка Клавиатуры"></div>
+                <div class="case-info">
+                    <h3>Как оформить компактную механическую клавиатуру, чтобы она выглядела стильно и «воздушно», а не как громоздкий игровой блок с кучей красных надписей?</h3>
+                    <p>А ответ простой: прозрачный корпус + мягкий фиолетовый акцент + крупные цифры про формат. Без лишней «агрессии».<br><br>
+                        
+                        Делал карточку для механической клавиатуры: 68 клавиш, прозрачный корпус, RGB, фиолетовые кейкапы, регулятор громкости. Карточка для маркетплейса — чтобы человек за секунду понял формат и оценил дизайн.<br><br>
+
+Сначала сделал «супер-игровой» вариант: тёмный фон, ярко-красные акценты, стена из характеристик. В ленте это выглядело как дешёвый геймерский набор. Потом перегрузил текст — читать стало невозможно. Главная сложность была в том, чтобы передать лёгкость и эстетику, не скатившись в «агрессивный» стиль. В итоге взял светлый фон с мягким фиолетово-синим градиентом, вынес «68 клавиш» крупным шрифтом, добавил красивое фото с подсветкой и пару чётких выносок («прозрачный корпус», «регулятор громкости»).
+
+Теперь всё считывается за секунду: формат, стиль, фишка.<br><br>
+
+Для продавца это работает так: больше кликов из выдачи, меньше возвратов и выше конверсия</p>
+                </div>
+            </div>
+
+            <div class="case-row special-2 even">
+                <div class="case-info">
+                    <h3>Почему одна и та же чёрная куртка в одной карточке выглядит как премиум, а в другой — как дешёвая копия с маркетплейса?</h3>
+                    <p>А ответ короткий: одно качественное фото с моделью, светлый фон и минимум текста. Без кучи кричащих плашек.<br><br>
+                        
+Делал карточку для маркетплейса: пуховик ARC’TERYX, «чёрный матовый». Задача — чтобы человек за секунду уловил стиль и не решил, что это подделка.<br><br>
+
+Сначала налепил плашек: «САМАЯ ТЁПЛАЯ», куча размеров, яркие акценты. В ленте это читалось как типичный дешёвый товар. Потом убрал всё лишнее — и карточка просто слилась с десятком таких же чёрных курток. Главная сложность: сохранить ощущение сдержанного «дорогого» стиля, но при этом оставить достаточно информации для решения о покупке. В итоге взял светлый фон, крупное фото с моделью (оно даёт масштаб и характер), лаконичный заголовок и три аккуратные выноски. Размеры — компактным блоком, без визуального шума.
+
+Теперь всё считывается быстро: стиль, цвет, конкретные детали. Исчезло ощущение «дешевизны».
+<br><br>
+Для продавца это работает так: карточка привлекает тех, кому важен именно минималистичный стиль. Кликов становится больше, возвратов из-за «не того фасона» — меньше, конверсия растёт.</p>
+                </div>
+                <div class="case-img"><img src="Пуховик Arc'teryx — Фото 1.jpg" alt="Карточка для пуховика"></div>
+            </div>
+
+            <div class="case-row special-3">
+                <div class="case-img"><img src="Шампунь Warm Oak — Фото 1.jpg" alt="Карточка «Шампунь Warm Oak»"></div>
+                <div class="case-info">
+                    <h3>Как сделать так, чтобы обычный флакон с шампунем ассоциировался с «взрослым» брендом, а не с отделом в супермаркете?</h3>
+                    <p>А ответ короткий: тёмный фон + чистый шрифт + качественное фото + минимум текста. Без избыточных плашек<br><br>
+                        
+Делал карточку для шампуня Warm Oak. Задача для маркетплейса: передать лаконичный, сдержанный стиль, чтобы человек сразу считывал «не масс-маркет».<br><br>
+
+Сначала добавил яркие акценты и длинный список свойств. Получилось как у обычного массового продукта. Потом убрал почти всё — и карточка просто слилась с остальными. Главная сложность: сохранить тёмную, аккуратную эстетику, но при этом оставить достаточно информации (266 мл, дозатор, формат). В итоге оставил тёмный фон, чистый крупный шрифт, красивое фото флакона с пеной и компактные блоки с деталями. Без кричащих плашек.
+
+Теперь карточка работает как элемент дизайна. Человек видит стиль и формирует ожидание качества.
+<br><br>
+Для продавца это значит: больше кликов от тех, кто ищет именно «стильный» мужской уход, меньше возвратов («выглядело как детский / дешёвый продукт») и более высокая конверсия.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contacts" id="contacts">
+        <div class="container">
+            <h2>Контакты</h2>
+            <div class="contacts-list">
+                <div class="contact-item"><span>📧</span><a href="mailto:anisoforovanton@gmail.com">anisoforovanton@gmail.com</a></div>
+                <div class="contact-item"><span>📱</span><a href="tel:+79537989788">+7 (953) 798-97-88</a></div>
+                <div class="contact-item"><span>TG</span><a href="https://t.me/username">@AntonANI2</a></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="container">© 2026 Антон. Инфографика.</footer>
+
+</body>
+</html>
